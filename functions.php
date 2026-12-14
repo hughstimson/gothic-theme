@@ -16,6 +16,7 @@ add_theme_support( 'html5', array( 'comment-form', 'comment-list' ) );
 set_post_thumbnail_size( 118, 118, true );
 
 require_once get_template_directory() . '/inc/comments.php';
+require_once get_template_directory() . '/inc/turnstile.php';
 
 // http://mfields.org/2008/04/02/how-to-activate-excerpts-for-pages-in-wordpress-admin-panel/
 add_action( 'admin_menu', 'mf_add_page_excerpt_box' );

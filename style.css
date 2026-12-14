@@ -975,3 +975,8 @@ table.radio-playlist td.radio-playlist-label {
 	max-width: 100%;
 	height: auto;
 }
+
+/* Cloudflare Turnstile widget on the comment form */
+.comment-form-turnstile {
+	margin: 1em 0;
+}
