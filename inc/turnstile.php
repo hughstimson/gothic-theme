@@ -62,12 +62,13 @@ function gothic_turnstile_enqueue_api() {
 /**
  * Markup for one widget.
  */
-function gothic_turnstile_widget_html( $action, $class ) {
+function gothic_turnstile_widget_html( $action, $class, $size = 'normal' ) {
 	return sprintf(
-		'<div class="cf-turnstile %s" data-sitekey="%s" data-action="%s" data-theme="light"></div>',
+		'<div class="cf-turnstile %s" data-sitekey="%s" data-action="%s" data-size="%s" data-theme="light"></div>',
 		esc_attr( $class ),
 		esc_attr( gothic_turnstile_site_key() ),
-		esc_attr( $action )
+		esc_attr( $action ),
+		esc_attr( $size )
 	);
 }
 
@@ -217,12 +218,16 @@ function gothic_turnstile_login_enqueue() {
 	}
 	gothic_turnstile_enqueue_api();
 
-	// The login form's content box is 272px wide and the widget is a fixed
-	// 300px, so let the widget run into the form's side padding, centred.
-	// The min-height keeps the button from jumping when the widget loads.
+	// The widget's contents need 300px, and core's login box leaves 272px
+	// for the inputs. Widen the box by 28px so the inputs are 300px and the
+	// flexible-size widget lines up with them exactly. On phones, trade some
+	// of the form's side padding for width instead. The min-height keeps the
+	// button from jumping when the widget loads.
 	wp_add_inline_style(
 		'login',
-		'.login form .login-turnstile{margin:0 -14px 16px;min-height:65px;display:flex;justify-content:center}'
+		'#login{width:348px;max-width:calc(100% - 16px)}'
+		. '.login form .login-turnstile{margin:0 0 16px;min-height:65px}'
+		. '@media (max-width:380px){#login{max-width:100%}.login form{padding-left:10px;padding-right:10px}}'
 	);
 }
 
@@ -231,7 +236,7 @@ function gothic_turnstile_login_widget() {
 	if ( ! gothic_turnstile_login_enabled() ) {
 		return;
 	}
-	echo gothic_turnstile_widget_html( 'login', 'login-turnstile' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper.
+	echo gothic_turnstile_widget_html( 'login', 'login-turnstile', 'flexible' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper.
 }
 
 /**
